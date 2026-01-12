@@ -1,0 +1,227 @@
+/* 1. Google Font Import (நல்ல ஸ்டைலான எழுத்துக்காக) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* 2. Full Page Background & Setup */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  /* பின்னணியில் ஒரு ஆபிஸ் படம் + கருப்பு நிழல் (Overlay) */
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: #333;
+  min-height: 100vh;
+}
+
+.App {
+  text-align: center;
+}
+
+/* 3. Header / Navbar Styling */
+.App > div:first-child {
+  background: rgba(255, 255, 255, 0.1); /* Glass Effect */
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 15px 40px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+h1 {
+  color: #fff;
+  margin: 0;
+  font-weight: 600;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+span {
+  color: #ffcc00; /* User name in Yellow */
+  font-weight: 500;
+  margin-right: 15px;
+}
+
+/* 4. Search Bar Styling */
+.search-container {
+  margin: 40px auto;
+  max-width: 600px;
+}
+
+.search-input {
+  width: 80%;
+  padding: 15px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 50px;
+  outline: none;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  transform: scale(1.05); /* கிளிக் பண்ணா கொஞ்சம் பெருசாகும் */
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* 5. Job Cards Styling (The Main Part) */
+.job-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+}
+
+.job-card {
+  background: rgba(255, 255, 255, 0.95); /* White but slightly transparent */
+  width: 350px;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-left: 5px solid #2575fc; /* Blue line on left */
+}
+
+.job-card:hover {
+  transform: translateY(-10px); /* மவுஸ் வைத்தால் மேலே எழும் */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.job-card h2 {
+  margin-top: 0;
+  color: #2c3e50;
+  font-size: 20px;
+}
+
+.job-card h3 {
+  color: #7f8c8d;
+  font-size: 14px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.job-card p {
+  color: #555;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* 6. Button Styling (Gradients & Hover) */
+button {
+  cursor: pointer;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+
+/* Add / Apply Button (Blue Gradient) */
+.add-btn {
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+  box-shadow: 0 4px 15px rgba(37, 117, 252, 0.4);
+}
+
+.add-btn:hover {
+  background: linear-gradient(45deg, #2575fc, #6a11cb);
+  transform: scale(1.02);
+}
+
+/* Cancel / Logout / Delete Button (Red Gradient) */
+.cancel-btn, .delete-btn {
+  background: linear-gradient(45deg, #ff416c, #ff4b2b);
+  color: white;
+  margin-left: 5px;
+}
+
+.cancel-btn:hover, .delete-btn:hover {
+  box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+}
+
+/* Edit Button (Orange Gradient) */
+.edit-btn {
+  background: linear-gradient(45deg, #f12711, #f5af19);
+  color: white;
+  margin-right: 5px;
+}
+
+/* 7. Form Container (Add Job / Apply Form) */
+.form-container {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  margin: 20px auto;
+  animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #2575fc;
+  outline: none;
+}
+
+/* 8. Modal Overlay (Popup) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85); /* Dark background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px); /* Background Blur */
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 450px;
+  position: relative;
+}
+
+/* Scrollbar Style (Optional) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
